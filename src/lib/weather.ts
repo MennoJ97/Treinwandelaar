@@ -201,8 +201,12 @@ export function rainAlong(
 	return rain;
 }
 
-/** "85% droog": in steps of 5, since a few scenarios more or less are not news. */
-export const dryLabel = (chance: number) => `${Math.round(chance * 20) * 5}% droog`;
+/**
+ * "15% kans op regen", from the chance that it stays dry: in steps of 5, since a few scenarios more
+ * or less are not news. Said as the risk, so the usual number is the small one.
+ */
+export const rainLabel = (dryChance: number) =>
+	`${100 - Math.round(dryChance * 20) * 5}% kans op regen`;
 
 /**
  * For sorting, in steps of 10%: without them a 2% difference between two forecast runs could put a

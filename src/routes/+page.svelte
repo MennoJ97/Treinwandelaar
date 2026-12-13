@@ -28,7 +28,7 @@
 		amsterdamMinutes,
 		dryBand,
 		dryChance,
-		dryLabel,
+		rainLabel,
 		leaveMinutes,
 		toForecast,
 		type DayForecast,
@@ -1148,7 +1148,9 @@
 									{#if !w.isLoop && b != null}<span class="back">terug {formatDuration(b)}</span
 										>{/if}
 									<span>{km(w.distanceKm)} km</span>
-									{#if dry[w.id]}<span>{dryLabel(dry[w.id].chance)} · {dry[w.id].hours}</span>{/if}
+									{#if dry[w.id]}<span class="break"></span><span
+											>{rainLabel(dry[w.id].chance)} · {dry[w.id].hours}</span
+										>{/if}
 									{#if w.ratingAvg != null}<span>★ {w.ratingAvg.toLocaleString('nl-NL')}</span>{/if}
 									<span class="kind">{COLLECTION_LABELS[w.collection]}</span>
 								</span>
@@ -1697,6 +1699,12 @@
 		gap: 0 14px;
 		margin-top: 2px;
 		font-size: var(--step--1);
+	}
+
+	/* The forecast always starts the second line, with the rating and kind after it: left to wrap, it
+	   landed on the first line or the second depending on how wide the other numbers were. */
+	.numbers .break {
+		flex-basis: 100%;
 	}
 
 	.travel {

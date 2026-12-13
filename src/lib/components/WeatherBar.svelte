@@ -3,7 +3,7 @@
 	import {
 		amsterdamMinutes,
 		dryChance,
-		dryLabel,
+		rainLabel,
 		rainAlong,
 		WET_MM,
 		type DayForecast
@@ -31,7 +31,7 @@
 {#if chance != null}
 	<div class="weather">
 		<p>
-			<strong class="tabular">{dryLabel(chance)}</strong>
+			<strong class="tabular">{rainLabel(chance)}</strong>
 			<span>zolang je loopt, volgens de weerscenario's van ECMWF</span>
 		</p>
 		{#if rain && !rain.some((r) => r.mm > 0)}

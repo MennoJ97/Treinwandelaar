@@ -6,7 +6,7 @@ import {
 	decodeMasks,
 	dryBand,
 	dryChance,
-	dryLabel,
+	rainLabel,
 	encodeMasks,
 	leaveMinutes,
 	pointsAlong,
@@ -140,8 +140,8 @@ describe('weather', () => {
 	});
 
 	it('labels and bands the chance', () => {
-		expect(dryLabel(0.83)).toBe('85% droog');
-		expect(dryLabel(1)).toBe('100% droog');
+		expect(rainLabel(0.83)).toBe('15% kans op regen');
+		expect(rainLabel(1)).toBe('0% kans op regen');
 		expect(dryBand(0.84)).toBe(8);
 		expect(dryBand(0.86)).toBe(9);
 		expect(dryBand(null)).toBe(-1);
